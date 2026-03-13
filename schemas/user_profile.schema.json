@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "UserProfile",
+  "type": "object",
+  "required": ["session_id"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "work_type_pref": { "type": "string" },
+    "experience_area": { "type": "string" },
+    "goal": {
+      "type": "string",
+      "enum": ["stability", "progression", "flexibility", "learning", "better_fit"]
+    },
+    "people_facing_pref": { "type": "number", "minimum": 0, "maximum": 1 },
+    "operational_pref": { "type": "number", "minimum": 0, "maximum": 1 },
+    "analytical_pref": { "type": "number", "minimum": 0, "maximum": 1 },
+    "leadership_pref": { "type": "number", "minimum": 0, "maximum": 1 },
+    "change_appetite": {
+      "type": "string",
+      "enum": ["similar", "adjacent", "stretch"]
+    },
+    "inferred_strengths": { "type": "array", "items": { "type": "string" } }
+  }
+}

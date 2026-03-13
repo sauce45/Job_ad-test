@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "EnrichedRole",
+  "type": "object",
+  "required": ["role_id", "normalized_title", "role_family", "seniority", "skills", "people_facing", "operational", "analytical", "leadership", "source_job_ids"],
+  "properties": {
+    "role_id": { "type": "string" },
+    "raw_titles": { "type": "array", "items": { "type": "string" } },
+    "normalized_title": { "type": "string" },
+    "role_family": {
+      "type": "string",
+      "enum": ["Retail", "Cafe", "Logistics", "Tech", "Corporate", "Finance", "HR", "Marketing", "Operations", "Pharmacy", "Property", "Other"]
+    },
+    "seniority": {
+      "type": "string",
+      "enum": ["Entry", "Mid", "Senior", "Lead", "Manager"]
+    },
+    "description": { "type": "string" },
+    "responsibilities": { "type": "array", "items": { "type": "string" } },
+    "requirements": { "type": "array", "items": { "type": "string" } },
+    "skills": { "type": "array", "items": { "type": "string" } },
+    "transferable_skills": { "type": "array", "items": { "type": "string" } },
+    "people_facing": { "type": "number", "minimum": 0, "maximum": 1 },
+    "operational": { "type": "number", "minimum": 0, "maximum": 1 },
+    "analytical": { "type": "number", "minimum": 0, "maximum": 1 },
+    "leadership": { "type": "number", "minimum": 0, "maximum": 1 },
+    "career_change_friendly": { "type": "boolean" },
+    "adjacent_role_ids": { "type": "array", "items": { "type": "string" } },
+    "career_ladder": { "type": "string" },
+    "source_job_ids": { "type": "array", "items": { "type": "number" } },
+    "source_count": { "type": "integer" }
+  }
+}
